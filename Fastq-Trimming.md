@@ -1,0 +1,1 @@
+Trimming fastq sequencues using trim gallore
