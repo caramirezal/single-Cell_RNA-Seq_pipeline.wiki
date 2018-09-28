@@ -15,4 +15,13 @@ Quality control of fastq sequences are described in [1_qc.bash](https://github.c
 
 Quality control reports are stored in the reports directory. 
 
-**3. **
+**3. Trimming sequences**
+
+TrimGalore tool can be used to trim fastq sequences. For documentation and installation instructions you can go to the github developer repository [here](https://github.com/FelixKrueger/TrimGalore). The following example performs trimming of nextera sequences already present in fastq lines.
+
+`export PATH=$PATH:/usr/local/bin/cutadapt`
+
+`export PATH=$PATH:/usr/local/bin/TrimGalore-0.4.5/` 
+
+`trim_galore --nextera ../data/fastq/ERR1211176_1.fastq.gz -o ../data/` 
+
