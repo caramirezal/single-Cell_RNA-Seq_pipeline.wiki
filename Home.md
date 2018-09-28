@@ -1,13 +1,8 @@
-**1. Intro**
+# **1. Intro**
 
+The goal of this repository is to implement pipeline to analyze a RNA Single Cell Seq data from the [Illumina Bio-Rad ddSEQ single Cell Isolator](https://info.bio-rad.com/ww-ddseq.html?WT.mc_id=170714020570&WT.srch=1&WT.knsh_id=e50cb18e-db41-4521-9913-bfda8e0a1e87). An open tutorial written by Vladimir Kiselev on genomic format processing regarding RNA Single Seq data can be found [here](https://hemberg-lab.github.io/scRNA.seq.course/figures/flowchart.png). The RNA Single Cell Data used to implement this pipeline consists of pair ended sequences from murine mESC cells publicly available [here](https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-2600/samples/). 
 
-The goal of this repository is to implement pipeline to analyze a RNA Single Cell Seq data from the [Illumina Bio-Rad ddSEQ single Cell Isolator](https://info.bio-rad.com/ww-ddseq.html?WT.mc_id=170714020570&WT.srch=1&WT.knsh_id=e50cb18e-db41-4521-9913-bfda8e0a1e87). An open tutorial written by Vladimir Kiselev on genomic format processing regarding RNA Single Seq data can be found [here](https://hemberg-lab.github.io/scRNA.seq.course/figures/flowchart.png), the following image is taken from that source.
-
-![Single Cell RNA Seq pipeline](https://hemberg-lab.github.io/scRNA.seq.course/figures/flowchart.png)
-
-The RNA Single Cell Data used to implement this pipeline consists of pair ended sequences from murine mESC cells publicly available [here](https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-2600/samples/). 
-
-**2. Quality control**
+# **2. Quality control**
 
 Quality control of fastq sequences are described in [1_qc.bash](https://github.com/caramirezal/single-Cell_RNA-Seq_pipeline/blob/master/scripts/1_qc.bash) file. The following command shows how to implement a quality control using fastQC tool. 
 
@@ -15,9 +10,9 @@ Quality control of fastq sequences are described in [1_qc.bash](https://github.c
 
 Quality control reports are stored in the reports directory. 
 
-**3. Trimming sequences**
+# **3. Trimming sequences**
 
-TrimGalore tool can be used to trim fastq sequences. For documentation and installation instructions you can go to the github developer repository [here](https://github.com/FelixKrueger/TrimGalore). The following example performs trimming of nextera sequences already present in fastq lines.
+*TrimGalore* tool can be used to trim fastq sequences. For documentation and installation instructions you can go to the github developer repository [here](https://github.com/FelixKrueger/TrimGalore). The following example performs trimming of nextera sequences already present in fastq lines.
 
 `export PATH=$PATH:/usr/local/bin/cutadapt`
 
@@ -25,3 +20,27 @@ TrimGalore tool can be used to trim fastq sequences. For documentation and insta
 
 `trim_galore --nextera ../data/fastq/ERR1211176_1.fastq.gz -o ../data/` 
 
+
+# **4. Alignment**
+
+The first step for sequence alignment of *fasta* sequence to a reference genome is getting *vcf* files for sequence annotation from ensembl data bases. The available annotated genomes from ensemble source can de downloaded via ftp in this [page](http://www.ensembl.org/info/data/ftp/index.html) by using ftp as in the following command:
+
+`rsync -av rsync://ftp.ensembl.org/ensembl/pub/current_embl/mus_musculus`
+
+Reference genome must be build before aligment. In order to do that *bowtie2* can be used. To install bowtie2 you must go to its [repository](https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.3.4.3/) and download a file similar to bowtie2-2.3.4.3-source.zip. Tips for *bowtie2* installation can be found [here](https://www.biostars.org/p/51830/). Then, unzip the file and export to the local environment as follows:
+
+`unzip ~/Downloads/bowtie2-2.1.0-linux-x86_64.zip`
+
+`sudo mv bowtie2-2.1.0/ /usr/local/bin/`
+
+`export PATH=$PATH:/usr/local/bin/bowtie2-2.1.0`
+
+In the first command the `~/Downloads/` path can change depending on the directory where bowtie file was downloaded. Then *STAR* tool can be used to perform the aligment. The documentation of STAR can be found [here](https://github.com/alexdobin/STAR). *STAR* installation can be done using the following commands:
+
+`wget https://github.com/alexdobin/STAR/archive/2.6.0a.tar.gz`
+
+`cd source/STAR-2.6.0a/source`
+
+`sudo mv STAR-2.6.0a/ /usr/local/bin/`
+
+`export PATH=$PATH:~/.local/bin/STAR-2.6.0a/source`
