@@ -23,9 +23,9 @@ Quality control reports are stored in the reports directory.
 
 # **4. Alignment**
 
-The first step for sequence alignment of *fasta* sequence to a reference genome is getting *vcf* files for sequence annotation from ensembl data bases. The available annotated genomes from ensemble source can de downloaded via ftp in this [page](http://www.ensembl.org/info/data/ftp/index.html) by using ftp as in the following command:
+The first step for sequence alignment of *fasta* sequence to a reference genome is getting *vcf* files for sequence annotation from ensembl data bases. [Here](http://www.sthda.com/english/wiki/tophat2-download-build-reference-genome-and-align-the-reads-to-the-reference-genome) you can find some instructions for downloading a genome reference from different repositories. Here, Ensemble genome files were used as provided in this [link](ftp://ftp.ensembl.org/pub/release-93/fasta/mus_musculus/dna/). Of the many .fa.gz files stored in the repository the file tagged toplevel contains integraded information about all the chromosomes. You can download this file by using the following command line: 
 
-`rsync -av rsync://ftp.ensembl.org/ensembl/pub/current_embl/mus_musculus`
+`wget ftp://ftp.ensembl.org/pub/release-93/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna_sm.toplevel.fa.gz`   
 
 Reference genome must be build before aligment. In order to do that *bowtie2* can be used. To install bowtie2 you must go to its [repository](https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.3.4.3/) and download a file similar to bowtie2-2.3.4.3-source.zip. Tips for *bowtie2* installation can be found [here](https://www.biostars.org/p/51830/). Then, unzip the file and export to the local environment as follows:
 
