@@ -67,6 +67,8 @@ In the first command the `~/Downloads/` path can change depending on the directo
 
 `bash Anaconda3-5.3.0-Linux-x86_64.sh`
 
+[See](https://anaconda.org/bioconda/bowtie2).
+
 Then *STAR* tool can then be used to perform the aligment. The documentation of STAR can be found [here](https://github.com/alexdobin/STAR). *STAR* installation can be done using the following commands:
 
 `wget https://github.com/alexdobin/STAR/archive/2.6.0a.tar.gz`
