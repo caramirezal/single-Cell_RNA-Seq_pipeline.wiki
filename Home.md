@@ -22,11 +22,27 @@ Quality control reports are stored in the reports directory.
 
 # **3. Trimming sequences**
 
-*TrimGalore* tool can be used to trim fastq sequences. For documentation and installation instructions you can go to the github developer repository [here](https://github.com/FelixKrueger/TrimGalore). The following example performs trimming of nextera sequences already present in fastq lines.
+*TrimGalore* tool can be used to trim fastq sequences. For documentation and installation instructions you can go to the github developer repository [here](https://github.com/FelixKrueger/TrimGalore). In order to install TrimGalore you need first to install cutadapt. The easiest way to do it is using pip according to its [documentation](https://cutadapt.readthedocs.io/en/stable/installation.html) web page. Pip can be installed by using:
 
-`export PATH=$PATH:/usr/local/bin/cutadapt`
+`sudo apt-get install python-pip`
 
-`export PATH=$PATH:/usr/local/bin/TrimGalore-0.4.5/` 
+You may want to update pip by typing:
+
+`pip install --upgrade pip`
+
+As described [here](https://www.rosehosting.com/blog/how-to-install-pip-on-ubuntu-16-04/). The cutadapt can be installed using the following command line:
+
+`pip install --user --upgrade cutadapt`
+
+This will install cutadapt in the $HOME/.local/bin directory and makes it accesible to the current environment. Install TrimGalore by using the following commands:
+
+`curl -fsSL https://github.com/FelixKrueger/TrimGalore/archive/0.4.5.tar.gz -o trim_galore.tar.gz`
+
+`sudo mv TrimGalore-0.4.5/ /usr/local/bin/`
+
+`export PATH=$PATH:/usr/local/bin/TrimGalore-0.4.5/`
+
+The following example performs trimming of nextera sequences already present in fastq lines.
 
 `trim_galore --nextera ../data/fastq/ERR1211176_1.fastq.gz -o ../data/` 
 
@@ -37,13 +53,19 @@ The first step for sequence alignment of *fasta* sequence to a reference genome 
 
 `wget ftp://ftp.ensembl.org/pub/release-93/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna_sm.toplevel.fa.gz`   
 
-Reference genome must be build before aligment. In order to do that *bowtie2* can be used. To install bowtie2 you must go to its [repository](https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.3.4.3/) and download a file similar to bowtie2-2.3.4.3-source.zip. Tips for *bowtie2* installation can be found [here](https://www.biostars.org/p/51830/). Then, unzip the file and export to the local environment as follows:
+Reference genome must be build before aligment. In order to do that *bowtie2* can be used. To install bowtie2 you can go go to its [repository](https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.3.4.3/) and download a file similar to bowtie2-2.3.4.3-source.zip. Tips for *bowtie2* installation can be found [here](https://www.biostars.org/p/51830/). Then, unzip the file and export to the local environment as follows:
 
 `unzip ~/Downloads/bowtie2-2.1.0-linux-x86_64.zip`
 
 `sudo mv bowtie2-2.1.0/ /usr/local/bin/`
 
 `export PATH=$PATH:/usr/local/bin/bowtie2-2.1.0`
+
+Another option is to install it via command line using conda. Download and install conda by typing:
+
+`wget https://repo.anaconda.com/archive/Anaconda3-5.3.0-Linux-x86_64.sh`
+
+`bash Anaconda3-5.3.0-Linux-x86_64.sh`
 
 In the first command the `~/Downloads/` path can change depending on the directory where bowtie file was downloaded. Then *STAR* tool can be used to perform the aligment. The documentation of STAR can be found [here](https://github.com/alexdobin/STAR). *STAR* installation can be done using the following commands:
 
