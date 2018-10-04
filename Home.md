@@ -4,6 +4,16 @@ The goal of this repository is to implement pipeline to analyze a RNA Single Cel
 
 # **2. Quality control**
 
+Download and Install FastQC tool using the following commands:
+
+`wget https://www.bioinformatics.babraham.ac.uk/projects/fastqc/fastqc_v0.11.7.zip`
+
+`unzip fastqc_v0.11.7.zip`
+
+`sudo mv FastQC/ /usr/local/bin/`
+
+`chmod +x /usr/local/bin/FastQC/fastqc`
+
 Quality control of fastq sequences are described in [1_qc.bash](https://github.com/caramirezal/single-Cell_RNA-Seq_pipeline/blob/master/scripts/1_qc.bash) file. The following command shows how to implement a quality control using fastQC tool. 
 
 `fastqc ../data/fastq/ERR1211176_1.fastq.gz -o ../reports/`
