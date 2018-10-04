@@ -14,7 +14,7 @@ Download and Install FastQC tool using the following commands:
 
 `chmod +x /usr/local/bin/FastQC/fastqc`
 
-More information fastq installation can be found [here](https://www.bioinformatics.babraham.ac.uk/projects/download.html#fastqc). Quality control of fastq sequences are described in [1_qc.bash](https://github.com/caramirezal/single-Cell_RNA-Seq_pipeline/blob/master/scripts/1_qc.bash) file. The following command shows how to implement a quality control using fastQC tool. 
+More information about fastQC installation can be found [here](https://www.bioinformatics.babraham.ac.uk/projects/download.html#fastqc). Quality control of fastq sequences are described in [1_qc.bash](https://github.com/caramirezal/single-Cell_RNA-Seq_pipeline/blob/master/scripts/1_qc.bash) file. The following command shows how to implement a quality control using fastQC tool. 
 
 `fastqc ../data/fastq/ERR1211176_1.fastq.gz -o ../reports/`
 
