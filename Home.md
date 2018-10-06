@@ -61,13 +61,7 @@ Reference genome must be build before aligment. In order to do that *bowtie2* ca
 
 `export PATH=$PATH:/usr/local/bin/bowtie2-2.1.0`
 
-In the first command the `~/Downloads/` path can change depending on the directory where bowtie file was downloaded. Another option is to install it via command line using conda. Download and install conda by typing:
-
-`wget https://repo.anaconda.com/archive/Anaconda3-5.3.0-Linux-x86_64.sh`
-
-`bash Anaconda3-5.3.0-Linux-x86_64.sh`
-
-[See](https://anaconda.org/bioconda/bowtie2).
+In the first command the `~/Downloads/` path can change depending on the directory where bowtie file was downloaded. Another option is to install it via command line using conda, following this [instructions](https://anaconda.org/bioconda/bowtie2).
 
 Then *STAR* tool can then be used to perform the aligment. The documentation of STAR can be found [here](https://github.com/alexdobin/STAR). *STAR* installation can be done using the following commands:
 
