@@ -1,6 +1,9 @@
 # **1. Intro**
 
-The goal of this repository is to implement pipeline to analyze a RNA Single Cell Seq data from the [Illumina Bio-Rad ddSEQ single Cell Isolator](https://info.bio-rad.com/ww-ddseq.html?WT.mc_id=170714020570&WT.srch=1&WT.knsh_id=e50cb18e-db41-4521-9913-bfda8e0a1e87). An open tutorial written by Vladimir Kiselev on genomic format processing regarding RNA Single Seq data can be found [here](https://hemberg-lab.github.io/scRNA.seq.course/figures/flowchart.png). The RNA Single Cell Data used to implement this pipeline consists of pair ended sequences from murine mESC cells publicly available [here](https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-2600/samples/). 
+The goal of this repository is to implement pipeline to analyze a RNA Single Cell Seq data from the [Illumina Bio-Rad ddSEQ single Cell Isolator](https://info.bio-rad.com/ww-ddseq.html?WT.mc_id=170714020570&WT.srch=1&WT.knsh_id=e50cb18e-db41-4521-9913-bfda8e0a1e87). An open tutorial written by Vladimir Kiselev on genomic format processing regarding RNA Single Seq data can be found [here](https://hemberg-lab.github.io/scRNA.seq.course/figures/flowchart.png). The RNA Single Cell Data used to implement this pipeline consists of pair ended sequences from murine mESC cells publicly available [here](https://www.ebi.ac.uk/arrayexpress/experiments/E-MTAB-2600/samples/). You can download two example pair end fastq files typing the following commands:
+
+`wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR523/ERR523111/ERR523111_1.fastq.gz`
+`wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR523/ERR523111/ERR523111_2.fastq.gz`
 
 # **2. Quality control**
 
@@ -56,22 +59,21 @@ The first step for sequence alignment of *fasta* sequence to a reference genome 
 Reference genome must be build before aligment. In order to do that *bowtie2* can be used. To install bowtie2 you can go go to its [repository](https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.3.4.3/) and download a file similar to bowtie2-2.3.4.3-source.zip. Tips for *bowtie2* installation can be found [here](https://www.biostars.org/p/51830/). Then, unzip the file and export to the local environment as follows:
 
 `unzip ~/Downloads/bowtie2-2.1.0-linux-x86_64.zip`
-
+`ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR523/ERR523111/ERR523111_2.fastq.gz`
 `sudo mv bowtie2-2.1.0/ /usr/local/bin/`
 
 `export PATH=$PATH:/usr/local/bin/bowtie2-2.1.0`
 
-In the first command the `~/Downloads/` path can change depending on the directory where bowtie file was downloaded. Another option is to install it via command line using conda, following this [instructions](https://anaconda.org/bioconda/bowtie2).
-
-The following command can be used to build a indexed genome in order to perform fasta/q alignment:
+In the first command the `~/Downloads/` path can change depending on the directory where bowtie file was downloaded. Another option is to install it via command line using conda, following this [instructions](https://anaconda.org/bioconda/bowtie2). The following command can be used to build a indexed genome in order to perform fasta/q alignment:
 
 `bowtie2-build -p 7 -f data/reference_genome/Mus_musculus.GRCm38.dna_sm.toplevel.fa.gz data/bowtie2_index/Mus_musculus_GRCm38` 
 
-The results of this process are stored in .bt2 files tagged with Mus_musculus_GRCm38 (Mus_musculus_GRCm38.X.bt2). They must be provided along with fastq files to perform the alingment of the sequences as shown next.
+The results of this process are stored in .bt2 files tagged with Mus_musculus_GRCm38 (Mus_musculus_GRCm38.X.bt2). They must be provided along with fastq files to perform the alingment of the sequences as shown next. More info about the previous aligment method can be found [here](http://www.sthda.com/english/wiki/tophat2-download-build-reference-genome-and-align-the-reads-to-the-reference-genome).
 
-`bowtie2 -x data/bowtie2_index/Mus_musculus_GRCm38 --threads 3 --end-to-end --very-fast -1 data/fastq/ERR523111_1.fastq.gz -2 data/fastq/ERR523111_2.fastq.gz -S alignment`
+`bowtie2 -x data/bowtie2_index/Mus_musculus_GRCm38 --threads 3 --end-to-end --very-fast -1 data/fastq/ERR523111_1.fastq.gz -2 data/fastq/ERR523111_2.fastq.gz -S alignment.sam`
 
-Then *STAR* tool can then be used to perform the aligment. The documentation of STAR can be found [here](https://github.com/alexdobin/STAR). *STAR* installation can be done using the following commands:
+The output stored in the alignment.sam file in [sam format](https://samtools.github.io/hts-specs/SAMv1.pdf).
+Another aligment method can be carried out with *STAR* tool. The documentation of STAR can be found [here](https://github.com/alexdobin/STAR). *STAR* installation can be done using the following commands:
 
 `wget https://github.com/alexdobin/STAR/archive/2.6.0a.tar.gz`
 
