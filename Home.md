@@ -63,6 +63,14 @@ Reference genome must be build before aligment. In order to do that *bowtie2* ca
 
 In the first command the `~/Downloads/` path can change depending on the directory where bowtie file was downloaded. Another option is to install it via command line using conda, following this [instructions](https://anaconda.org/bioconda/bowtie2).
 
+The following command can be used to build a indexed genome in order to perform fasta/q alignment:
+
+`bowtie2-build -p 7 -f data/reference_genome/Mus_musculus.GRCm38.dna_sm.toplevel.fa.gz data/bowtie2_index/Mus_musculus_GRCm38` 
+
+The results of this process are stored in .bt2 files tagged with Mus_musculus_GRCm38 (Mus_musculus_GRCm38.X.bt2). They must be provided along with fastq files to perform the alingment of the sequences as shown next.
+
+`bowtie2 -x data/bowtie2_index/Mus_musculus_GRCm38 --threads 3 --end-to-end --very-fast -1 data/fastq/ERR523111_1.fastq.gz -2 data/fastq/ERR523111_2.fastq.gz -S alignment`
+
 Then *STAR* tool can then be used to perform the aligment. The documentation of STAR can be found [here](https://github.com/alexdobin/STAR). *STAR* installation can be done using the following commands:
 
 `wget https://github.com/alexdobin/STAR/archive/2.6.0a.tar.gz`
