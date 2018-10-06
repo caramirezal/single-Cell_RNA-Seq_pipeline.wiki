@@ -24,7 +24,7 @@ More information about fastQC installation can be found [here](https://www.bioin
 
 `fastqc ../data/fastq/ERR1211176_1.fastq.gz -o ../reports/`
 
-Quality control reports are stored in the reports directory. 
+Quality control reports are stored in the reports/ directory. 
 
 # **3. Trimming sequences**
 
