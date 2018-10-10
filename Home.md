@@ -108,3 +108,13 @@ The last command will set installation to /usr/local/bin directory. Then
 Documentation and information to install *samtools* can be found [here](http://www.htslib.org/download/). 
 
 `samtools view -Sb data/sam/alignment.sam > data/bam/alignment.bam`
+
+[Download](https://sourceforge.net/projects/subread/files/subread-1.6.3/) *subread* tool.
+
+`wget https://sourceforge.net/projects/subread/files/subread-1.6.3/subread-1.6.3-Linux-x86_64.tar.gz`
+
+`tar -zxvf subread-1.6.3-Linux-x86_64.tar.gz`
+
+`sudo mv subread-1.6.3-Linux-x86_64/ /usr/local/bin`
+
+`export PATH=$PATH:/usr/local/bin/subread-1.6.3-Linux-x86_64/bin/`
