@@ -75,7 +75,8 @@ The results of this process are stored in .bt2 files tagged with Mus_musculus_GR
 
 `bowtie2 -x data/bowtie2_index/Mus_musculus_GRCm38 --threads 3 --end-to-end --very-fast -1 data/fastq/ERR523111_1.fastq.gz -2 data/fastq/ERR523111_2.fastq.gz -S alignment.sam`
 
-The output stored in the alignment.sam file in [sam format](https://samtools.github.io/hts-specs/SAMv1.pdf).
+The output stored in the alignment.sam file in [sam format](https://samtools.github.io/hts-specs/SAMv1.pdf). 
+
 Another aligment method can be carried out with *STAR* tool. The documentation of STAR can be found [here](https://github.com/alexdobin/STAR). *STAR* installation can be done using the following commands:
 
 `wget https://github.com/alexdobin/STAR/archive/2.6.0a.tar.gz`
@@ -85,3 +86,13 @@ Another aligment method can be carried out with *STAR* tool. The documentation o
 `sudo mv STAR-2.6.0a/ /usr/local/bin/`
 
 `export PATH=$PATH:~/.local/bin/STAR-2.6.0a/source`
+
+## 5. RNA Quantification
+
+In order to perform RNA quantification sam files most be converted to .bam files using *samtools*. The *samtools* software can be installed by using the following commands:
+
+`wget https://github.com/samtools/samtools/releases/download/1.9/samtools-1.9.tar.bz2`
+
+`tar -xjvf samtools-1.9.tar.bz2`
+
+``
