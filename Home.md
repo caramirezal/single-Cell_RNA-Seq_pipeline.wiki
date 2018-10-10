@@ -95,4 +95,4 @@ In order to perform RNA quantification sam files most be converted to .bam files
 
 `tar -xjvf samtools-1.9.tar.bz2`
 
-``
+Documentation and information to install *samtools* can be found [here](http://www.htslib.org/download/). 
