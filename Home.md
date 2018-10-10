@@ -118,3 +118,9 @@ Documentation and information to install *samtools* can be found [here](http://w
 `sudo mv subread-1.6.3-Linux-x86_64/ /usr/local/bin`
 
 `export PATH=$PATH:/usr/local/bin/subread-1.6.3-Linux-x86_64/bin/`
+
+Download gtf reference stored in ensembl [repository](http://www.ensembl.org/info/data/ftp/index.html) by typing:
+
+`wget ftp://ftp.ensembl.org/pub/release-94/gtf/mus_musculus/Mus_musculus.GRCm38.94.gtf.gz`
+
+`gunzip Mus_musculus.GRCm38.94.gtf.gz`
