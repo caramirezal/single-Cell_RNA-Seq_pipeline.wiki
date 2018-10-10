@@ -95,4 +95,16 @@ In order to perform RNA quantification sam files most be converted to .bam files
 
 `tar -xjvf samtools-1.9.tar.bz2`
 
+`cd samtools-1.9/`
+
+`./configure --prefix=/usr/local/`
+
+The last command will set installation to /usr/local/bin directory. Then
+
+`make`
+
+`sudo make install`
+
 Documentation and information to install *samtools* can be found [here](http://www.htslib.org/download/). 
+
+`samtools view -Sb data/sam/alignment.sam > data/bam/alignment.bam`
