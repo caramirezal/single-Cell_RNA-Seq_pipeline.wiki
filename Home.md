@@ -129,4 +129,4 @@ Then, [*featureCounts*](http://bioinf.wehi.edu.au/featureCounts/) library stored
 
 `featureCounts -Q 30 -p -a data/gtf_reference/Mus_musculus.GRCm38.94.gtf -o data/quantification data/bam/alignment.bam`
 
-The output is .tsv file named *quantification*.  
+The output is a .tsv file named *quantification*.  
