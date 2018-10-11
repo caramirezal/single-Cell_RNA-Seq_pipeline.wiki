@@ -124,3 +124,9 @@ Download gtf reference stored in ensembl [repository](http://www.ensembl.org/inf
 `wget ftp://ftp.ensembl.org/pub/release-94/gtf/mus_musculus/Mus_musculus.GRCm38.94.gtf.gz`
 
 `gunzip Mus_musculus.GRCm38.94.gtf.gz`
+
+Then, [*featureCounts*](http://bioinf.wehi.edu.au/featureCounts/) library stored in the subread tool can be used to perform quantification.
+
+`featureCounts -Q 30 -p -a data/gtf_reference/Mus_musculus.GRCm38.94.gtf -o data/quantification data/bam/alignment.bam`
+
+The output is .tsv file named *quantification*.  
