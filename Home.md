@@ -130,3 +130,7 @@ Then, [*featureCounts*](http://bioinf.wehi.edu.au/featureCounts/) library stored
 `featureCounts -Q 30 -p -a data/gtf_reference/Mus_musculus.GRCm38.94.gtf -o data/quantification data/bam/alignment.bam`
 
 The output is a .tsv file named *quantification*.  
+
+## 6. Sample normalization
+
+*TODO* [See](https://www.rna-seqblog.com/rpkm-fpkm-and-tpm-clearly-explained/).
