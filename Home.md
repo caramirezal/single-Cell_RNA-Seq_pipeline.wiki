@@ -62,7 +62,7 @@ The first step for sequence alignment of *fasta* sequence to a reference genome 
 Reference genome must be build before aligment. In order to do that *bowtie2* can be used. To install bowtie2 you can go go to its [repository](https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.3.4.3/) and download a file similar to bowtie2-2.3.4.3-source.zip. Tips for *bowtie2* installation can be found [here](https://www.biostars.org/p/51830/). Then, unzip the file and export to the local environment as follows:
 
 `unzip ~/Downloads/bowtie2-2.1.0-linux-x86_64.zip`
-`ftp://ftp.sra.ebi.ac.uk/vol1/fastq/ERR523/ERR523111/ERR523111_2.fastq.gz`
+
 `sudo mv bowtie2-2.1.0/ /usr/local/bin/`
 
 `export PATH=$PATH:/usr/local/bin/bowtie2-2.1.0`
