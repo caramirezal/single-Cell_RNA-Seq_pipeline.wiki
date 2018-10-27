@@ -52,6 +52,8 @@ The following example performs trimming of nextera sequences already present in 
 
 `trim_galore --nextera ../data/fastq/ERR1211176_1.fastq.gz -o ../data/` 
 
+TODO: [Pair end](https://www.biostars.org/p/236172/) modification.
+
 
 # **4. Alignment**
 
