@@ -89,6 +89,12 @@ Another aligment method can be carried out with *STAR* tool. The documentation o
 
 `export PATH=$PATH:~/.local/bin/STAR-2.6.0a/source`
 
+Sorting and indexing bam files can be done using the following samtools command:
+
+`samtools sort -o data/bam/sorted.bam data/bam/alignment.bam`
+
+This process improves time performance experience by user for the next process of quantification.
+
 ## 5. RNA Quantification
 
 In order to perform RNA quantification sam files most be converted to .bam files using *samtools*. The *samtools* software can be installed by using the following commands:
