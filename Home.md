@@ -93,7 +93,7 @@ Sorting and indexing bam files can be done using the following samtools command:
 
 `samtools sort -o data/bam/sorted.bam data/bam/alignment.bam`
 
-This process improves time performance experience by user for the next process of quantification.
+This process improves time performance experience by user for the next process of quantification. See [this](https://hbctraining.github.io/Intro-to-rnaseq-hpc-O2/lessons/04_alignment_quality.html) for a good introduction to BAM files and [this](https://hbctraining.github.io/Intro-to-rnaseq-hpc-O2/lessons/04_alignment_quality.html) forum for details on the used samtool command. 
 
 ## 5. RNA Quantification
 
