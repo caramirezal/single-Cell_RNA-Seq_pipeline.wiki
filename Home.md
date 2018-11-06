@@ -133,7 +133,7 @@ Download gtf reference stored in ensembl [repository](http://www.ensembl.org/inf
 
 `gunzip Mus_musculus.GRCm38.94.gtf.gz`
 
-Then, [*featureCounts*](http://bioinf.wehi.edu.au/featureCounts/) library stored in the subread tool can be used to perform quantification.
+Then, [*featureCounts*](http://bioinf.wehi.edu.au/featureCounts/) library stored in the subread tool can be used to perform quantification. See [this](http://bioinf.wehi.edu.au/RNAseqCaseStudy/) reference for using featureCounts within R.
 
 `featureCounts -Q 30 -p -a data/gtf_reference/Mus_musculus.GRCm38.94.gtf -o data/quantification data/bam/alignment.bam`
 
